@@ -1,0 +1,102 @@
+<div class="admin-container">
+    <aside class="sidebar">
+        <ul>
+            <li [class.active]="selectedMenu === 'config'" (click)="selectMenu('config')">Configuration DATA</li>
+            <li [class.active]="selectedMenu === 'resultat'" (click)="selectMenu('resultat')">Résultat</li>
+            <li [class.active]="selectedMenu === 'candidat'" (click)="selectMenu('candidat')">Candidat</li>
+            <li (click)="goToConnexion()">Déconnexion</li>
+            <!-- nouveau menu -->
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <section *ngIf="selectedMenu === 'config'">
+            <h2>Configuration</h2>
+            <div class="buttons">
+                <button class="btn-import" (click)="importData()">Importer data.xlsx</button>
+                <button class="btn-export" (click)="exportData()">Exporter en Excel</button>
+            </div>
+            <table *ngIf="data.length > 0" class="data-table" style="margin-top: 2%;">
+                <thead>
+                    <tr>
+                        <th>Défaut</th>
+                        <th>Image</th>
+                        <th>Correct 1</th>
+                        <th>Correct 2</th>
+                        <th>Correct 3</th>
+                        <th>Correct 4</th>
+                        <th>Réponse 1</th>
+                        <th>Réponse 2</th>
+                        <th>Réponse 3</th>
+                        <th>Réponse 4</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of data">
+                        <td class="wrap-text">{{ row.defaut }}</td>
+                        <td><img *ngIf="row.image" [src]="'assets/' + row.image + '.jpg'" width="80" /></td>
+                        <td class="wrap-text">{{ row['correct 1'] }}</td>
+                        <td class="wrap-text">{{ row['correct 2'] }}</td>
+                        <td class="wrap-text">{{ row['correct 3'] }}</td>
+                        <td class="wrap-text">{{ row['correct 4'] }}</td>
+                        <td class="wrap-text">{{ row['reponse 1'] }}</td>
+                        <td class="wrap-text">{{ row['reponse 2'] }}</td>
+                        <td class="wrap-text">{{ row['reponse 3'] }}</td>
+                        <td class="wrap-text">{{ row['reponse 4'] }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <section *ngIf="selectedMenu === 'resultat'">
+            <h2>Résultat</h2>
+            <table *ngIf="candidats.length > 0" class="data-table" style="margin-top: 2%;">
+                <thead>
+                    <tr>
+                        <th>N identite</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let c of candidats">
+                        <td class="wrap-text">{{ c.identite }}</td>
+                        <td class="wrap-text">{{ c.nom }}</td>
+                        <td class="wrap-text">{{ c.prenom }}</td>
+                        <td class="wrap-text">{{ c.note }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section *ngIf="selectedMenu === 'candidat'">
+            <h2>Candidats</h2>
+
+            <div class="buttons">
+                <button class="btn-import" (click)="importCandidatsFromAssets()">Importer candidats.xlsx</button>
+                <button class="btn-export" (click)="exportCandidats()">Exporter en Excel</button>
+            </div>
+
+            <table *ngIf="candidats.length > 0" class="data-table" style="margin-top: 2%;">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>N identite</th>
+                        <th>Code acces</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let c of candidats">
+                        <td class="wrap-text">{{ c.nom }}</td>
+                        <td class="wrap-text">{{ c.prenom }}</td>
+                        <td class="wrap-text">{{ c.identite }}</td>
+                        <td class="wrap-text">{{ c.code }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>

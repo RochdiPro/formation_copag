@@ -1,0 +1,49 @@
+<section class="container">
+  <div class="exam-header">
+    <h2>Examen</h2>
+    <div class="exam-info">
+      <div><strong>Date :</strong> {{ today | date: 'dd/MM/yyyy' }}</div>
+      <div><strong>Nom du candidat :</strong> {{ candidatNom || '..................' }}</div>
+      <div *ngIf="examStarted"><strong>Durée :</strong> {{ minutes }}:{{ seconds | number:'2.0' }}</div>
+    </div>
+  </div>
+
+  <div class="actions" *ngIf="!examStarted">
+    <input type="text" placeholder="Nom du candidat" [(ngModel)]="candidatNom" class="input-nom" />
+    <button (click)="startExam()">▶️ Démarrer</button>
+  </div>
+
+  <div *ngIf="examStarted">
+    <div *ngFor="let q of data; let i = index" class="question-card">
+      <h3>Question {{ i + 1 }} :</h3>
+      <p>{{ q.defaut }}</p>
+
+      <img *ngIf="q.image" [src]="'assets/' + q.image + '.jpg'" alt="Image question" />
+
+      <div class="answers-grid">
+        <ng-container *ngFor="let n of [1,2,3,4]">
+          <ng-container *ngIf="q['reponse ' + n]">
+            <span>{{ q['reponse ' + n] }}</span>
+            <label>
+              <input type="radio"
+                     [name]="'q' + i + 'r' + n"
+                     [value]="true"
+                     [(ngModel)]="q['user' + n]" /> ✅ Vrai
+            </label>
+            <label>
+              <input type="radio"
+                     [name]="'q' + i + 'r' + n"
+                     [value]="false"
+                     [(ngModel)]="q['user' + n]" /> ❌ Faux
+            </label>
+          </ng-container>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button (click)="validateExam()">✅ Valider</button>
+      <button (click)="printPage()">🖨️ Imprimer</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,130 @@
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.exam-header {
+    text-align: center;
+    margin-bottom: 20px;
+
+    h2 {
+        font-size: 2rem;
+        color: #2c3e50;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+    }
+
+    .exam-info {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        font-size: 1rem;
+        color: #555;
+    }
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    .input-nom {
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        width: 200px;
+    }
+
+    button {
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+            background: #2980b9;
+        }
+    }
+}
+
+.question-card {
+    background: #f9fafc;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 8px;
+
+    h3 {
+        margin-bottom: 5px;
+        color: #2c3e50;
+    }
+
+    img {
+        max-width: 100%;
+        border-radius: 8px;
+        margin: 10px 0;
+    }
+
+    .answers {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input {
+            transform: scale(1.2);
+        }
+    }
+    .question-image {
+        display: block;
+        margin: 10px auto; /* centre horizontalement */
+        width: 500px;
+        height: 300px;
+        object-fit: cover; /* garde le ratio et remplit le cadre */
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    .answers-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr; /* texte / Vrai / Faux */
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.answers-grid span {
+  font-weight: 500;
+}
+
+.answers-grid label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+}
+
+@media print {
+    .actions {
+        display: none;
+    }
+    .container {
+        box-shadow: none;
+    }
+}

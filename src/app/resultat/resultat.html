@@ -1,0 +1,30 @@
+<section class="container">
+    <h2>Résultat de la formation</h2>
+
+    <div class="actions">
+        <button (click)="printPage()">🖨️ Imprimer</button>
+    </div>
+
+    <table *ngIf="candidats.length > 0" class="table-modern">
+        <thead>
+            <tr>
+                <th>Identité</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+
+                <th>Note</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let c of candidats">
+                <td>{{ c.identite }}</td>
+                <td>{{ c.nom }}</td>
+                <td>{{ c.prenom }}</td>
+
+                <td>{{ c.note }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p *ngIf="candidats.length === 0" class="empty">Aucun candidat importé.</p>
+</section>
